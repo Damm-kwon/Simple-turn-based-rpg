@@ -10,9 +10,13 @@ def bar(hp, max_hp):
 
 
 # --- ATURAN DASAR
+max_hp = 100
 lose_reward = 10
 dmg_hero = 15
-hero_hp = 100
+hero_hp = max_hp
+stages = 1
+nama_senjata = "Tangan kosong"
+jumlah_rounde = 3
 
 # CURRENCY AND SHOP
 harga_potion = 30
@@ -23,6 +27,9 @@ try:
         data = json.load(file)
     coin = data["coin"]
     potions = data["potions"]
+    dmg_hero = data.get("dmg_hero", dmg_hero)
+    nama_senjata = data.get("nama_senjata", nama_senjata)
+    stages = data.get("stages", stages)
 except FileNotFoundError:
     coin = 0
     potions = 0
@@ -34,75 +41,143 @@ enemies = [
     {"nama": "slime", "hp": 100, "dmg": 25},
 ]
 
+# --- WEAPON ---
+weapons = [
+    {"nama": "dagger", "dmg": 20, "harga": 150, "stages": 1},
+    {"nama": "golok", "dmg": 25, "harga": 200, "stages": 2},
+    {"nama": "pedang", "dmg": 30, "harga": 250, "stages": 3},
+]
+keluar = False
 # --- MAIN PROGRAM ---
+while True:
+    hero_hp = max_hp
+    print("=" * 30)
+    print(f"Senjata : {nama_senjata}")
+    print(f"Damage  : {dmg_hero}")
+    print(f"Stage   : {stages}")
+    print("=" * 30)
+    input("Tekan Enter untuk mulai...")
+    # ---STAGES Program---
+    menang = 0
+    # --- RONDE PROGRAM ---
+    for ronde in range(1, jumlah_rounde + 1):
+        print(f"\n--- RONDE {ronde} ---")
+        if ronde > 1:
+            hero_hp = max(hero_hp, 0)
+            hero_hp += max_hp * 25 // 100
+            if hero_hp > max_hp:
+                hero_hp = max_hp
+        enemy = random.choice(enemies)
+        enemy_hp = enemy["hp"]
+        dmg_enemy = enemy["dmg"]
+        print("Selamat kamu naik ke stage selanjutnya")
+        print(f"\n{enemy['nama']} muncul! HP : {enemy_hp}")
+        while enemy_hp > 0 and hero_hp > 0:
+            print("=" * 30)
+            print(f"HERO  {bar(hero_hp, 100)} {hero_hp}/100")
+            print(
+                f"{enemy['nama'].upper()}  {bar(enemy_hp,enemy['hp'])} {enemy_hp}/{enemy['hp']}"
+            )
+            print(f"DMG musuh: {enemy['dmg']} | Coin: {coin}")
+            print("=" * 30)
+            pilihan = input(f"1. Attack  2. Potion ({potions}) : ")
 
-for ronde in range(1, 4):
-    print(f"\n--- RONDE {ronde} ---")
-    lose_reward = 10
-    dmg_hero = 15
-    hero_hp = 100
-    enemy = random.choice(enemies)
-    enemy_hp = enemy["hp"]
-    dmg_enemy = enemy["dmg"]
-    print(f"\n{enemy['nama']} muncul! HP : {enemy_hp}")
-    while enemy_hp > 0 and hero_hp > 0:
-        print("=" * 30)
-        print(f"HERO  {bar(hero_hp, 100)} {hero_hp}/100")
-        print(
-            f"{enemy['nama'].upper()}  {bar(enemy_hp,enemy['hp'])} {enemy_hp}/{enemy['hp']}"
-        )
-        print(f"DMG musuh: {enemy['dmg']} | Coin: {coin}")
-        print("=" * 30)
-        pilihan = input(f"1. Attack  2. Potion ({potions}) : ")
+            if pilihan == "2" and potions > 0:
+                hero_hp += 25
+                potions -= 1
+                damage = 0
 
-        if pilihan == "2" and potions > 0:
-            hero_hp += 25  # potion memulihkan berapa HP?
-            potions -= 1  # berkurang satu
-            damage = 0  # giliran ini tidak menyerang
-            print(f"HP kamu sekarang {hero_hp}")
-        else:
-            # pindahkan kode crit dan damage ke sini
-            peluangCrit = random.randint(1, 100)
-            if peluangCrit > 80:
-                crit = random.randint(5, 10)
-                damage = dmg_hero + crit
-                print("CRITICAL!")
+                print(f"HP kamu sekarang {hero_hp}")
+                continue
             else:
-                damage = dmg_hero + 0
 
-        enemy_hp -= damage
+                peluangCrit = random.randint(1, 100)
+                if peluangCrit > 80:
+                    crit = random.randint(5, 10)
+                    damage = dmg_hero + crit
+                    print("CRITICAL!")
+                else:
+                    damage = dmg_hero + 0
 
-        if enemy_hp > 0:
-            hero_hp -= dmg_enemy
-            print(f"Musuh menyerang! sisa HP hero {hero_hp}")
+            enemy_hp -= damage
+            enemy_hp = max(enemy_hp, 0)
+            print(f"Damage kamu : {damage}, sisa HP musuh: {enemy_hp}")
+
+            if enemy_hp > 0:
+                hero_hp -= dmg_enemy
+                print(f"Musuh menyerang! sisa HP hero {hero_hp}")
+            else:
+                print("Musuh kalah")
+
+        if enemy_hp <= 0:
+            hadiah = hero_hp * 2
+            coin += hadiah
+            menang += 1
+            print(f"Selamat kamu menang!,hadiah kamu : {hadiah}, total coin : {coin}")
         else:
-            enemy_hp = 0
-            print("Musuh kalah")
+            damage_Masuk = enemy["hp"] - enemy_hp
+            hadiah = damage_Masuk // 2
+            coin += hadiah
+            print(f"kamu kalah, hadiah kamu : {hadiah} coin , total coin : {coin}")
 
-        print(f"Damage kamu : {damage}, sisa HP musuh: {enemy_hp}")
-    if enemy_hp <= 0:
-        hadiah = hero_hp * 2
-        coin += hadiah
-        print(f"Selamat kamu menang!,hadiah kamu : {hadiah}, total coin : {coin}")
-    else:
-        damage_Masuk = enemy["hp"] - enemy_hp
-        hadiah = damage_Masuk // 2
-        coin += hadiah
-        print(f"kamu kalah, hadiah kamu : {hadiah}, total coin : {coin}")
+    if menang == jumlah_rounde:
+        stages += 1
+        print(f"kamu naik ke stage {stages}")
+    # --- TOKO ---
+    while True:
+        print(f"\n--- TOKO (Coin: {coin}) ---")
+        print("1. Potion (30 coin)")
+        print("2. Senjata")
+        print("3. Lanjut")
+        print("4. Keluar")
+        pilih = input("Pilih: ").strip()
+        match pilih:
+            case "1":
+                if coin >= 30:
+                    coin -= 30
+                    potions += 1
+                    print(f"Potion kamu: {potions}")
+                else:
+                    print("Coin tidak cukup!")
+            case "2":
+                print("Toko senjata segera dibuka!")
+                for nomor, senjata in enumerate(weapons, 1):
+                    if stages >= senjata["stages"]:
+                        print(f"{nomor}. {senjata['nama']} - {senjata['harga']} coin")
+                    else:
+                        print(f"{nomor}. ??? (terkunci)")
+                nomor_beli = input("PILIH NOMOR SENJATA (0 = batal): ").strip()
 
-    beli = (
-        input(f"Coin: {coin}. Beli potion seharga {harga_potion}? (y/n): ")
-        .lower()
-        .strip()
-    )
-    if beli == "y":
-        if coin >= 30:
-            coin -= 30
-            potions += 1
-            print(f"Potion kamu: {potions}")
-        else:
-            print("Coin tidak cukup!")
-    data = {"coin": coin, "potions": potions}
+                if nomor_beli in ["1", "2", "3"]:
+                    senjata = weapons[int(nomor_beli) - 1]
+
+                    if stages < senjata["stages"]:
+                        print("Senjata masih terkunci!")
+                    elif coin < senjata["harga"]:
+                        print("Coin tidak cukup")
+                    else:
+                        coin -= senjata["harga"]
+                        dmg_hero = senjata["dmg"]
+                        nama_senjata = senjata["nama"]
+                        print(f"kamu membeli {senjata["nama"]}!")
+
+            case "3":
+                print("Lanjut bertarung!")
+                break
+            case "4":
+                keluar = True
+                break
+    data = {
+        "coin": coin,
+        "potions": potions,
+        "dmg_hero": dmg_hero,
+        "nama_senjata": nama_senjata,
+        "stages": stages,
+    }
 
     with open("save.json", "w") as file:
         json.dump(data, file)
+
+    if keluar:
+        print("Permainan berakhir")
+        break
