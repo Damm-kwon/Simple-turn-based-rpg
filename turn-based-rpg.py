@@ -14,7 +14,7 @@ max_hp = 100
 lose_reward = 10
 dmg_hero = 15
 hero_hp = max_hp
-stages = 3
+stages = 1
 nama_senjata = "Tangan kosong"
 jumlah_ronde = 5
 defense = 5
@@ -83,10 +83,11 @@ keluar = False
 while True:
     hero_hp = max_hp
     print("=" * 30)
-    print(f"Senjata : {nama_senjata}")
-    print(f"Damage  : {dmg_hero}")
-    print(f"Armor   : {nama_armor} (def {defense})")
     print(f"Stage   : {stages}")
+    print(f"Senjata : {nama_senjata}")
+    print(f"Armor   : {nama_armor} (def {defense})")
+    print(f"Damage  : {dmg_hero}")
+    print(f"Coin    : {coin}")
     print("=" * 30)
     input("Tekan Enter untuk mulai...")
     # ---STAGES Program---
@@ -173,7 +174,7 @@ while True:
 
             if enemy_hp > 0:
                 hero_hp -= max(pukulan - defense, 0)
-                print(f"Musuh menyerang! {pukulan}, sisa HP hero {hero_hp}")
+                print(f"Musuh menyerang! {pukulan}, sisa HP hero {hero_hp}\n")
             else:
                 print("Musuh kalah")
 
@@ -187,7 +188,6 @@ while True:
                 f"Hadiah: {hadiah} coin, "
                 f"Total coin: {coin}"
             )
-            print(f"Selamat kamu menang!,hadiah kamu : {hadiah}, total coin : {coin}")
         else:
             damage_masuk = enemy["hp"] - enemy_hp
 
@@ -198,7 +198,7 @@ while True:
             print(
                 f"Kamu kalah! "
                 f"Hadiah partisipasi: {hadiah} coin, "
-                f"Total coin: {coin}"
+                f"Total coin: {coin}\n"
             )
             break
     if menang == jumlah_ronde and stages < 3:
@@ -207,70 +207,85 @@ while True:
 
     # --------------------------------------TOKO--------------------------------------------------
     while True:
-        print(f"\n--- TOKO (Coin: {coin}) ---")
-        print(
-            "1. Potion (30 coin) 2. Senjata \n3. Armor            4. Lanjut \n5. Keluar"
-        )
+        print("---MENU---")
+        print("1. Toko 2. Lanjut \n3. Keluar")
         pilih = input("Pilih: ").strip()
         match pilih:
             case "1":
-                if potions >= maxpotion:
-                    print("Potion mencapai batas")
-                elif coin >= 30:
-                    coin -= 30
-                    potions += 1
-                    print(f"Potion kamu: {potions}")
-                else:
-                    print("Coin tidak cukup!")
+                keluar = False
+                while True:
+                    print("----Toko----")
+                    print(f"Coin mu: {coin}")
+                    print("1. Potion(30c) 2. Senjata \n3. Armor       4. Kembali")
+                    Toko = input("Pilih:").strip()
+                    match Toko:
+                        case "1":
+                            if potions >= maxpotion:
+                                print("Potion mencapai batas")
+                            elif coin >= 30:
+                                coin -= 30
+                                potions += 1
+                                print(f"Potion kamu: {potions}")
+                            else:
+                                print("Coin tidak cukup!")
+                        case "2":
+                            print("Toko senjata segera dibuka!")
+                            for nomor, senjata in enumerate(weapons, 1):
+                                if stages >= senjata["stages"]:
+                                    print(
+                                        f"{nomor}. {senjata['nama']} - {senjata['harga']} coin, DMG : {senjata['dmg']}"
+                                    )
+                                else:
+                                    print(f"{nomor}. ??? (terkunci)")
+                            nomor_beli = input(
+                                "PILIH NOMOR SENJATA (0 = batal): "
+                            ).strip()
+
+                            if nomor_beli in ["1", "2", "3"]:
+                                senjata = weapons[int(nomor_beli) - 1]
+
+                                if stages < senjata["stages"]:
+                                    print("Senjata masih terkunci!")
+                                elif coin < senjata["harga"]:
+                                    print("Coin tidak cukup")
+                                else:
+                                    coin -= senjata["harga"]
+                                    dmg_hero = senjata["dmg"]
+                                    crit_senjata = senjata["crit"]
+                                    nama_senjata = senjata["nama"]
+                                    print(f"kamu membeli {senjata['nama']}!")
+                        case "3":
+                            for nomor, armor in enumerate(armors, 1):
+                                if stages >= armor["stages"]:
+                                    print(
+                                        f"{nomor}. {armor['nama']} (def {armor['defense']}) - {armor['harga']} coin"
+                                    )
+                                else:
+                                    print(f"{nomor}. ??? (terkunci)")
+                                    nomor_beli = input(
+                                        "PILIH NOMOR ARMOR (0 = batal): "
+                                    ).strip()
+
+                            if nomor_beli in ["1", "2", "3"]:
+                                armor = armors[int(nomor_beli) - 1]
+
+                                if stages < armor["stages"]:
+                                    print("Armor masih terkunci!")
+                                elif coin < armor["harga"]:
+                                    print("Coin tidak cukup")
+                                else:
+                                    coin -= armor["harga"]
+                                    defense = armor["defense"]
+                                    nama_armor = armor["nama"]
+                                    print(f"Kamu membeli {armor['nama']}!")
+                        case "4":
+                            print("Kembali")
+                            keluar = True
+                            break
             case "2":
-                print("Toko senjata segera dibuka!")
-                for nomor, senjata in enumerate(weapons, 1):
-                    if stages >= senjata["stages"]:
-                        print(f"{nomor}. {senjata['nama']} - {senjata['harga']} coin")
-                    else:
-                        print(f"{nomor}. ??? (terkunci)")
-                nomor_beli = input("PILIH NOMOR SENJATA (0 = batal): ").strip()
-
-                if nomor_beli in ["1", "2", "3"]:
-                    senjata = weapons[int(nomor_beli) - 1]
-
-                    if stages < senjata["stages"]:
-                        print("Senjata masih terkunci!")
-                    elif coin < senjata["harga"]:
-                        print("Coin tidak cukup")
-                    else:
-                        coin -= senjata["harga"]
-                        dmg_hero = senjata["dmg"]
-                        crit_senjata = senjata["crit"]
-                        nama_senjata = senjata["nama"]
-                        print(f"kamu membeli {senjata['nama']}!")
-            case "3":
-                for nomor, armor in enumerate(armors, 1):
-                    if stages >= armor["stages"]:
-                        print(
-                            f"{nomor}. {armor['nama']} (def {armor['defense']}) - {armor['harga']} coin"
-                        )
-                    else:
-                        print(f"{nomor}. ??? (terkunci)")
-                        nomor_beli = input("PILIH NOMOR ARMOR (0 = batal): ").strip()
-
-                if nomor_beli in ["1", "2", "3"]:
-                    armor = armors[int(nomor_beli) - 1]
-
-                    if stages < armor["stages"]:
-                        print("Armor masih terkunci!")
-                    elif coin < armor["harga"]:
-                        print("Coin tidak cukup")
-                    else:
-                        coin -= armor["harga"]
-                        defense = armor["defense"]
-                        nama_armor = armor["nama"]
-                        print(f"Kamu membeli {armor['nama']}!")
-
-            case "4":
                 print("Lanjut bertarung!")
                 break
-            case "5":
+            case "3":
                 keluar = True
                 break
     data = {
