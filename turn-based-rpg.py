@@ -16,7 +16,7 @@ dmg_hero = 15
 hero_hp = max_hp
 stages = 1
 nama_senjata = "Tangan kosong"
-jumlah_rounde = 3
+jumlah_ronde = 5
 
 # CURRENCY AND SHOP
 harga_potion = 30
@@ -35,11 +35,33 @@ except FileNotFoundError:
     potions = 0
 
 # enemies
-enemies = [
-    {"nama": "slime", "hp": 80, "dmg": 15},
-    {"nama": "goblin", "hp": 90, "dmg": 20},
-    {"nama": "slime", "hp": 100, "dmg": 25},
-]
+enemies = {
+    1: [
+        {"nama": "slime", "hp": 80, "dmg": 15},
+        {"nama": "goblin", "hp": 90, "dmg": 20},
+        {"nama": "Orc", "hp": 100, "dmg": 25},
+    ],
+    2: [
+        {"nama": "Great Slime", "hp": 90, "dmg": 20},
+        {"nama": "Great Goblin", "hp": 120, "dmg": 25},
+        {"nama": "Great Orc", "hp": 150, "dmg": 30},
+    ],
+    3: [
+        {"nama": "Apex Slime", "hp": 115, "dmg": 25},
+        {"nama": "Apex Goblin", "hp": 170, "dmg": 30},
+        {"nama": "Apex Orc", "hp": 200, "dmg": 35},
+    ],
+}
+
+bosses = {
+    1: [
+        {"nama": "Queen Slime", "hp": 300, "dmg": 25},
+    ],
+    2: [
+        {"nama": "Goblin Lord", "hp": 330, "dmg": 25},
+    ],
+    3: [{"nama": "Orc Lord", "hp": 370, "dmg": 25}],
+}
 
 # --- WEAPON ---
 weapons = [
@@ -60,17 +82,20 @@ while True:
     # ---STAGES Program---
     menang = 0
     # --- RONDE PROGRAM ---
-    for ronde in range(1, jumlah_rounde + 1):
+    for ronde in range(1, jumlah_ronde + 1):
         print(f"\n--- RONDE {ronde} ---")
-        if ronde > 1:
+        if ronde == 5:
+            enemy = bosses[stages]
+            print(f"BOSS {enemy['nama']} TELAH MUNCUL!!!")
+        else:
+            enemy = random.choice(enemies[stages])
+
             hero_hp = max(hero_hp, 0)
             hero_hp += max_hp * 25 // 100
             if hero_hp > max_hp:
                 hero_hp = max_hp
-        enemy = random.choice(enemies)
         enemy_hp = enemy["hp"]
         dmg_enemy = enemy["dmg"]
-        print("Selamat kamu naik ke stage selanjutnya")
         print(f"\n{enemy['nama']} muncul! HP : {enemy_hp}")
         while enemy_hp > 0 and hero_hp > 0:
             print("=" * 30)
@@ -120,7 +145,7 @@ while True:
             coin += hadiah
             print(f"kamu kalah, hadiah kamu : {hadiah} coin , total coin : {coin}")
 
-    if menang == jumlah_rounde:
+    if menang == jumlah_ronde:
         stages += 1
         print(f"kamu naik ke stage {stages}")
     # --- TOKO ---
@@ -160,7 +185,6 @@ while True:
                         dmg_hero = senjata["dmg"]
                         nama_senjata = senjata["nama"]
                         print(f"kamu membeli {senjata["nama"]}!")
-
             case "3":
                 print("Lanjut bertarung!")
                 break
