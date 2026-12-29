@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Sumpah Abu">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c0d16"/>
+      <stop offset="0.55" stop-color="#0d0810"/>
+      <stop offset="1" stop-color="#07050c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.72" r="0.58">
+      <stop offset="0" stop-color="#ff7a2e" stop-opacity="0.55"/>
+      <stop offset="0.5" stop-color="#b3261e" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#b3261e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="border" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0d18a"/>
+      <stop offset="0.5" stop-color="#c0954a"/>
+      <stop offset="1" stop-color="#6b4318"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b1620"/>
+      <stop offset="0.55" stop-color="#160c14"/>
+      <stop offset="1" stop-color="#0a060d"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe6a3"/>
+      <stop offset="0.35" stop-color="#ffb347"/>
+      <stop offset="0.75" stop-color="#ff6a2a"/>
+      <stop offset="1" stop-color="#b3261e"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#bg)"/>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#glow)"/>
+  <rect x="14" y="14" width="228" height="228" rx="46" fill="none" stroke="url(#border)" stroke-width="5"/>
+  <rect x="23" y="23" width="210" height="210" rx="38" fill="none" stroke="#d4ad63" stroke-opacity="0.28" stroke-width="1.5"/>
+  <circle cx="60" cy="52" r="3.2" fill="#ffb347" opacity="0.85"/>
+  <circle cx="200" cy="58" r="2.4" fill="#ff7a2e" opacity="0.8"/>
+  <circle cx="203" cy="200" r="2.8" fill="#ffb347" opacity="0.7"/>
+  <circle cx="52" cy="196" r="2.2" fill="#ff7a2e" opacity="0.7"/>
+  <path d="M128 46 L192 69 V128 C192 168 163 198 128 214 C93 198 64 168 64 128 V69 Z" fill="url(#shield)" stroke="url(#border)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M128 56 L183 76 V128 C183 162 158 189 128 203 C98 189 73 162 73 128 V76 Z" fill="none" stroke="#d4ad63" stroke-opacity="0.35" stroke-width="1.6"/>
+  <path d="M128 78 C140 94 162 114 154 152 C149 177 138 190 128 198 C118 190 107 177 102 152 C94 114 116 94 128 78 Z" fill="url(#flame)"/>
+  <path d="M128 118 C137 131 145 146 140 163 C137 174 132 181 128 186 C124 181 119 174 116 163 C111 146 119 131 128 118 Z" fill="#1b0c12"/>
+  <path d="M128 148 C133 156 135 166 132 174 C130 180 129 182 128 184 C127 182 126 180 124 174 C121 166 123 156 128 148 Z" fill="#ffb347"/>
+</svg>
